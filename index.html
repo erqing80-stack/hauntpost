@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HauntPost — Halloween Costume Poster Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="fog fog-a"></div>
+<div class="fog fog-b"></div>
+<span class="bat bat-1">🦇</span>
+<span class="bat bat-2">🦇</span>
+<span class="bat bat-3">🦇</span>
+
+<header>
+  <div class="moon">🌕</div>
+  <h1>HauntPost</h1>
+  <p class="tagline">Turn any photo into a Halloween costume poster — in one minute, right in your browser.</p>
+</header>
+
+<main>
+  <section class="stage">
+    <canvas id="poster" width="900" height="1200"></canvas>
+  </section>
+
+  <aside class="panel">
+    <div class="group">
+      <h2>1 · Your photo</h2>
+      <label class="upload-btn">
+        📸 Upload a photo
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </label>
+      <p class="hint">Stays on your device — nothing is uploaded anywhere.</p>
+    </div>
+
+    <div class="group">
+      <h2>2 · Pick a haunting</h2>
+      <div class="themes" id="themeGrid"></div>
+    </div>
+
+    <div class="group">
+      <h2>3 · Say it spooky</h2>
+      <input type="text" id="titleInput" maxlength="40" placeholder="Poster title">
+      <input type="text" id="subInput" maxlength="60" placeholder="Subtitle">
+    </div>
+
+    <div class="group">
+      <h2>4 · Stamp some stickers</h2>
+      <div class="stickers" id="stickerBar"></div>
+      <p class="hint">Click a sticker on the poster to select it — drag to move it, drag the white dot or scroll to resize it.</p>
+      <div class="sticker-tools">
+        <label for="stickerSize">Selected size</label>
+        <input type="range" id="stickerSize" min="24" max="260" value="80" disabled>
+      </div>
+      <button class="ghost-btn" id="deleteSticker" disabled>Delete selected</button>
+      <button class="ghost-btn" id="clearStickers">Clear stickers</button>
+    </div>
+
+    <div class="group actions">
+      <button class="surprise-btn" id="surpriseBtn">🎲 Surprise me</button>
+      <button class="export-btn" id="exportBtn">⬇ Export poster PNG</button>
+    </div>
+  </aside>
+</main>
+
+<footer>Built with Kiro for Kiroween 2026 · Costume Contest · No photos leave your device</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Theme Consistency Check",
+  "version": "1.0.0",
+  "description": "When a theme or stylesheet changes, verify the haunted design system stays consistent: themes remain declarative config objects, accent colors keep text readable, and reduced-motion support is intact.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["app.js", "styles.css"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A theme-related file changed. Check: (1) every entry in THEMES still defines label, glyph, accent, deep, filter, tint, motif, defaultTitle and defaultSub; (2) title text drawn with the theme accent stays readable over the darkened text band; (3) styles.css still contains the prefers-reduced-motion block disabling bat/fog/flicker animations. Report any violation and fix it."
+  }
+}

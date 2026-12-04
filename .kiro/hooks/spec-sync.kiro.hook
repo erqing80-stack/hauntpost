@@ -1,0 +1,13 @@
+{
+  "name": "Spec Sync Reminder",
+  "version": "1.0.0",
+  "description": "When app.js changes, keep the spec task list honest: mark finished work in tasks.md and flag behavior that no requirement covers.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["app.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "app.js changed. Compare the change against .kiro/specs/haunted-poster-maker/requirements.md and tasks.md: tick off any task items the change completes, and if the change adds behavior not covered by a requirement, draft the missing requirement in the same EARS style and add it to requirements.md for review."
+  }
+}
